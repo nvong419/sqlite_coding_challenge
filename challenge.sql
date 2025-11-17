@@ -3,18 +3,18 @@
 -- Task 1 -- 
 SELECT 
     c.first_name || ' ' || c.last_name AS customer_name,
-    oi.quantity * oi.unit_price AS total_spend
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_spend
 FROM customers c
 JOIN orders o ON c.id = o.customer_id
 JOIN order_items oi ON o.id = oi.order_id
-GROUP BY c.id
+GROUP BY c.id, c.first_name, c.last_name
 ORDER BY total_spend DESC
 LIMIT 5;
 
 -- Task 2 --
 SELECT 
     p.category,
-    oi.quantity * oi.unit_price AS revenue
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
 FROM order_items oi
 JOIN products p ON oi.product_id = p.id
 JOIN orders o ON oi.order_id = o.id
